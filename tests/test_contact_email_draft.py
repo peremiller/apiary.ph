@@ -62,5 +62,26 @@ class ContactEmailDraftTests(unittest.TestCase):
         self.assertRegex(css, r"@media \(prefers-reduced-motion: reduce\)\s*\{\s*html, html\.smooth\s*\{\s*scroll-behavior: auto;")
 
 
+    def test_light_surface_amber_text_meets_contrast_threshold(self):
+        css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        def rgb(name):
+            match = re.search(r"--" + name + r": #([0-9a-fA-F]{6});", css)
+            self.assertIsNotNone(match)
+            return tuple(int(match.group(1)[i:i+2], 16) / 255 for i in (0, 2, 4))
+        def luminance(color):
+            linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in color]
+            return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
+        text = rgb("amber-text")
+        white, honey = rgb("white"), rgb("honey")
+        tint = tuple(0.8 * w + 0.2 * h for w, h in zip(white, honey))
+        for background in (rgb("cream"), rgb("cream-2"), white, tint):
+            light, dark = sorted((luminance(background), luminance(text)), reverse=True)
+            self.assertGreaterEqual((light + 0.05) / (dark + 0.05), 4.5)
+        for selector in (".eyebrow", ".card a", ".product p a", ".farm .dist", ".farm a"):
+            self.assertRegex(css, r"(?m)^" + re.escape(selector) + r"\s*\{[^}]*color: var\(--amber-text\);")
+        self.assertIn(".why .eyebrow { color: var(--honey); }", css)
+        self.assertIn("outline: 3px solid var(--amber-deep)", css)
+
+
 if __name__ == "__main__":
     unittest.main()
