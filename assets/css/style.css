@@ -9,6 +9,7 @@
   --ink-soft: #5c4d38;
   --amber: #e89c0c;
   --amber-deep: #c77f00;
+  --amber-text: #8a5100;
   --honey: #f2b705;
   --dark: #1b1307;
   --dark-2: #2a1e0d;
@@ -51,7 +52,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--amber-deep);
+  color: var(--amber-text);
 }
 .eyebrow::before {
   content: "";
@@ -306,7 +307,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
 }
 .card h3 { font-size: 1.18rem; margin-bottom: .55rem; }
 .card p { font-size: .94rem; color: var(--ink-soft); }
-.card a { color: var(--amber-deep); font-weight: 600; text-decoration: none; }
+.card a { color: var(--amber-text); font-weight: 600; text-decoration: none; }
 .card a:hover { text-decoration: underline; }
 
 /* ---------- products ---------- */
@@ -347,7 +348,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
 .product .body { padding: 1.5rem 1.6rem 1.7rem; }
 .product h3 { font-size: 1.22rem; margin-bottom: .5rem; }
 .product p { font-size: .93rem; color: var(--ink-soft); }
-.product p a { color: var(--amber-deep); }
+.product p a { color: var(--amber-text); }
 
 /* ---------- services strip ---------- */
 .service-grid {
@@ -429,7 +430,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
 .farm .dist {
   flex: none;
   background: rgba(242, 183, 5, .2);
-  color: var(--amber-deep);
+  color: var(--amber-text);
   font-size: .78rem;
   font-weight: 700;
   padding: .28rem .7rem;
@@ -437,7 +438,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
   white-space: nowrap;
 }
 .farm a {
-  color: var(--amber-deep);
+  color: var(--amber-text);
   font-weight: 600;
   font-size: .88rem;
   text-decoration: none;
